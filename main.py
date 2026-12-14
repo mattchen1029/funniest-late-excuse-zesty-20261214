@@ -6,6 +6,9 @@ LINE = "Sorry I'm late; my satnav routed me past my mum's, and nobody escapes th
 
 
 def main():
+    """Write the late excuse, guarding the 160-character gate."""
+    assert 1 <= len(LINE) <= 160, len(LINE)
+    assert LINE.count(".") == 1 and LINE.endswith(".")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(LINE)
